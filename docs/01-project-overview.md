@@ -18,11 +18,11 @@ Many people struggle to track where their money goes. Money Manager provides a s
 
 ## 3. Features
 
-- [ ] Add, edit, and delete income and expense transactions
-- [ ] Manage categories (for example Food, Rent, Salary)
-- [ ] Dashboard showing total income, total expense, and balance
-- [ ] Filter transactions by date and category
-- [ ] User login with JWT authentication (optional)
+-  Add, edit, and delete income and expense transactions
+-  Manage categories (for example Food, Rent, Salary)
+-  Dashboard showing total income, total expense, and balance
+-  Filter transactions by date and category
+-  User login with JWT authentication (optional)
 
 ## 4. System Architecture
 
