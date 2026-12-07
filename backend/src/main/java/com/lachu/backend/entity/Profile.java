@@ -42,7 +42,7 @@ public class Profile {
 
     private Boolean isActive;
 
-    private String activeToken;
+    private String activationToken;
 
     @PrePersist
     public void prepersist() {

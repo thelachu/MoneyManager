@@ -24,5 +24,5 @@ public class ProfileDTO {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     private Boolean isActive;
-    private String activeToken;
+    private String activationToken;
 }

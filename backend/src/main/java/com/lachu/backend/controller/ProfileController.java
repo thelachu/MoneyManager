@@ -6,10 +6,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping()
@@ -21,5 +18,10 @@ public class ProfileController {
     @PostMapping("/register")
     public ResponseEntity<ProfileDTO> register(@Valid @RequestBody ProfileDTO profileDTO) {
         return ResponseEntity.status(HttpStatus.CREATED).body(profileService.register(profileDTO));
+    }
+
+    @GetMapping("/activate")
+    public ResponseEntity<String> activateProfile(@RequestParam String token) {
+        return profileService.activateProfile(token) ? ResponseEntity.ok("Profile activated successfully") : ResponseEntity.status(HttpStatus.NOT_FOUND).body("Profile not activated");
     }
 }
