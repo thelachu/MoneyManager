@@ -10,4 +10,6 @@ public interface ProfileRepository extends JpaRepository<Profile, Long> {
     boolean existsByEmail(String email);
 
     Optional<Profile> findByActivationToken(String token);
+
+    Optional<Profile> findByEmail(String email);
 }

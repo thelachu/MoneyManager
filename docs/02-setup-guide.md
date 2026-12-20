@@ -23,13 +23,26 @@ CREATE DATABASE money_manager;
 
 ## 3. Environment Variables (Backend)
 
-| Variable      | Description    |
-| ------------- | -------------- |
-| DB_USERNAME   | MySQL username |
-| DB_PASSWORD   | MySQL password |
-| BREVO_API_KEY | Brevo API key  |
+Set all variables in one IntelliJ run configuration
+(Run > Edit Configurations > Environment variables). Separate with `;`, no spaces.
 
-IntelliJ: Run > Edit Configurations > Environment variables.
+| Variable          | Description                                            |
+| ----------------- | ------------------------------------------------------ |
+| DB_USERNAME       | MySQL username                                         |
+| DB_PASSWORD       | MySQL password                                         |
+| EMAIL_API_KEY     | Brevo API key                                          |
+| FROM_EMAIL        | Verified sender email in Brevo                         |
+| EMAIL_SENDER_NAME | Sender display name                                    |
+| JWT_SECRET        | Secret used to sign JWT tokens (minimum 32 characters) |
+
+## JWT Properties
+
+```properties
+jwt.secret=${JWT_SECRET}
+jwt.expiration-ms=86400000
+```
+
+`86400000` ms = 24 hours.
 
 ## 4. Application Properties
 
