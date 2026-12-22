@@ -172,3 +172,124 @@ POST /register -> profile saved (isActive=false) -> activation email sent
 | 404  | Activation token not found                  |
 | 409  | Email already registered                    |
 | 500  | Server error                                |
+
+## Category, Expense and Income APIs
+
+Base URL: `http://localhost:8080/api/v1`
+
+All APIs below require the header `Authorization: Bearer <token>`.
+The user is identified from the token, so `profileId` is not sent in requests.
+
+### Overview
+
+| Method | URL              | Description            | Status    |
+| ------ | ---------------- | ---------------------- | --------- |
+| POST   | /categories      | Create a category      | Available |
+| POST   | /expenses        | Add an expense         | Planned   |
+| GET    | /expenses        | Current month expenses | Planned   |
+| GET    | /expenses/latest | Latest 5 expenses      | Planned   |
+| GET    | /expenses/total  | Total of all expenses  | Planned   |
+| DELETE | /expenses/{id}   | Delete an expense      | Planned   |
+| POST   | /incomes         | Add an income          | Planned   |
+| GET    | /incomes         | Current month incomes  | Planned   |
+| GET    | /incomes/latest  | Latest 5 incomes       | Planned   |
+| GET    | /incomes/total   | Total of all incomes   | Planned   |
+| DELETE | /incomes/{id}    | Delete an income       | Planned   |
+
+---
+
+### Create Category
+
+`POST /categories`
+
+Request:
+
+```json
+{ "name": "Food", "type": "expense", "icon": "🍔" }
+```
+
+Response `201 Created`:
+
+```json
+{
+  "id": 1,
+  "name": "Food",
+  "profileId": 1,
+  "icon": "🍔",
+  "type": "expense",
+  "createdAt": "2026-12-22T10:00:00",
+  "updatedAt": "2026-12-22T10:00:00"
+}
+```
+
+Error: `409` if the category name already exists.
+
+---
+
+### Add Expense
+
+`POST /expenses`
+
+Request:
+
+```json
+{
+  "name": "Lunch",
+  "icon": "🍛",
+  "categoryId": 1,
+  "amount": 150.0,
+  "date": "2026-12-22"
+}
+```
+
+Response `201 Created`:
+
+```json
+{
+  "id": 1,
+  "name": "Lunch",
+  "icon": "🍛",
+  "categoryId": 1,
+  "categoryName": "Food",
+  "amount": 150.0,
+  "date": "2026-12-22",
+  "createdAt": "2026-12-22T13:00:00",
+  "updatedAt": "2026-12-22T13:00:00"
+}
+```
+
+Error: `404` if the category is not found for this user.
+
+### Add Income
+
+`POST /incomes`
+
+Request:
+
+```json
+{
+  "name": "December Salary",
+  "icon": "💰",
+  "categoryId": 2,
+  "amount": 25000.0,
+  "date": "2026-12-01"
+}
+```
+
+Response `201 Created` has the same fields as Add Expense.
+`categoryId` must be a category you created.
+
+---
+
+### List, Total and Delete
+
+These work the same way for `/expenses` and `/incomes`.
+
+| Request               | Success response                                   |
+| --------------------- | -------------------------------------------------- |
+| GET /expenses         | `200`, array of this month's records               |
+| GET /expenses/latest  | `200`, array of up to 5 records, newest date first |
+| GET /expenses/total   | `200`, a number, for example `150.00`              |
+| DELETE /expenses/{id} | `204 No Content`                                   |
+
+Delete errors: `404` record not found, `403` record belongs to another user.

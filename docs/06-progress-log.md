@@ -16,20 +16,27 @@
 - Email sending through Brevo REST API
 - Added global exception handler and EmailAlreadyExistsException
 
-## 3. Next
-
-- Password encoding
-- Login with JWT
-- Category and transaction APIs
-- Dashboard
-
-## 4. Authentication Setup (JWT)
+## 3. Authentication Setup (JWT)
 
 - Added `AppUserDetailsService` to load users from the database for Spring Security
 - Added `isAccountActive`, `getCurrentProfile`, `getPublicProfile` in `ProfileService`
 - Added `findByEmail` to `ProfileRepository`
+- Added password hashing with BCrypt
 - Added JJWT dependencies (`jjwt-api`, `jjwt-impl`, `jjwt-jackson`)
 - Created `JwtUtil` (generate token, extract email, validate token)
 - Created `JwtRequestFilter` (reads the Bearer token on every request)
 - Updated `SecurityConfig`: JWT filter, `AuthenticationManager`, `PasswordEncoder`, CORS
-- Moved all secrets to environment variables
+
+## 4. Category, Expense and Income Module
+
+- Created Category entity, DTO, repository, service and controller
+- Create Category API: saves a category for the logged-in user
+- Added `ExpenseService` and `IncomeService`: add, current month list, latest 5, total, delete
+- Added ownership checks for categories, expenses and incomes
+
+## 5. Next
+
+- Expense and Income controllers
+- Category list and update APIs
+- Dashboard
+- React frontend pages
