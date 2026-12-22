@@ -2,6 +2,19 @@
 
 A personal finance app to track income and expenses, built with Spring Boot, React and MySQL.
 
+> **Status: Under Development**
+
+## Tech Stack
+
+| Layer    | Technology                         |
+| -------- | ---------------------------------- |
+| Backend  | Java, Spring Boot, Spring Data JPA |
+| Security | Spring Security, JWT, BCrypt       |
+| Frontend | React (Vite)                       |
+| Database | MySQL                              |
+| Email    | Brevo API                          |
+| Tools    | Maven, Git, GitHub, Postman        |
+
 ## Documentation
 
 - [Project Overview](docs/01-project-overview.md)
