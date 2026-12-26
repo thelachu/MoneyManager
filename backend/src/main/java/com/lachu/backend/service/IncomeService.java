@@ -33,6 +33,15 @@ public class IncomeService {
         return toDTO(income);
     }
 
+    //Filter incomes
+    public List<IncomeDTO> filterIncomes(LocalDate startDate, LocalDate endDate, String keyword) {
+        Profile profile = profileService.getCurrentProfile();
+        return incomeRepository
+                .findByProfileIdAndDateBetweenAndNameContainingIgnoreCaseOrderByDateDesc(
+                        profile.getId(), startDate, endDate, keyword)
+                .stream().map(this::toDTO).toList();
+    }
+
     //Get all incomes for the current month
     public List<IncomeDTO> getCurrentMonthIncomesForCurrentUser() {
         Profile profile = profileService.getCurrentProfile();

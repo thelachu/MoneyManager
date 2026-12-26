@@ -9,6 +9,7 @@ import com.lachu.backend.repository.ExpenseRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
@@ -54,6 +55,20 @@ public class ExpenseService {
         expenseRepository.delete(expense);
     }
 
+    //Filter expenses
+    public List<ExpenseDTO> filterExpenses(LocalDate startDate, LocalDate endDate, String keyword) {
+        Profile profile = profileService.getCurrentProfile();
+        return expenseRepository
+                .findByProfileIdAndDateBetweenAndNameContainingIgnoreCaseOrderByDateDesc(
+                        profile.getId(), startDate, endDate, keyword)
+                .stream().map(this::toDTO).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<ExpenseDTO> getExpensesForUserOnDate(Long profileId, LocalDate date) {
+        return expenseRepository.findByProfileIdAndDate(profileId, date)
+                .stream().map(this::toDTO).toList();
+    }
     //Get latest 5 expenses for current user
     public List<ExpenseDTO> getLatestExpensesForCurrentUser() {
         Profile profile = profileService.getCurrentProfile();
